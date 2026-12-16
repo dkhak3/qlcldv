@@ -73,6 +73,18 @@ function BlossomMark({ className = "" }) {
   return <Flower2 aria-hidden="true" className={className} strokeWidth={1.25}/>;
 }
 
+function TetGoatMark({ className = "" }) {
+  return <svg aria-hidden="true" viewBox="0 0 120 120" fill="none" className={className}>
+    <path d="M35 43C23 34 17 23 20 13C34 16 43 25 46 39M85 43C97 34 103 23 100 13C86 16 77 25 74 39" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M28 48C22 35 12 34 8 39C10 52 18 61 31 64M92 48C98 35 108 34 112 39C110 52 102 61 89 64" stroke="currentColor" strokeWidth="5" strokeLinecap="round"/>
+    <path d="M60 31C38 31 25 48 27 70C29 94 43 108 60 108C77 108 91 94 93 70C95 48 82 31 60 31Z" fill="#FFF4D6" stroke="currentColor" strokeWidth="5"/>
+    <path d="M43 66C47 62 52 62 56 66M64 66C68 62 73 62 77 66" stroke="#7F1D1D" strokeWidth="5" strokeLinecap="round"/>
+    <path d="M53 82C57 78 63 78 67 82C66 89 54 89 53 82Z" fill="#B91C1C"/>
+    <path d="M60 88V94M48 97C55 102 65 102 72 97" stroke="#7F1D1D" strokeWidth="3.5" strokeLinecap="round"/>
+    <path d="M43 36L49 26M77 36L71 26" stroke="#FBBF24" strokeWidth="5" strokeLinecap="round"/>
+  </svg>;
+}
+
 export default function TetCountdownPage() {
   const pageSettings = usePageSettings();
   const [settings, setSettings] = useState(DEFAULT_TET_COUNTDOWN_SETTINGS);
@@ -131,9 +143,13 @@ export default function TetCountdownPage() {
   const calendarDaysLeft = Math.max(0, Math.round((new Date(`${targetDate}T00:00:00Z`).getTime() - new Date(`${today}T00:00:00Z`).getTime()) / 86400000));
 
   return <div className="tet-countdown-page relative isolate min-h-[calc(100vh-150px)] overflow-hidden px-3 py-7 sm:px-6 sm:py-12 lg:px-8">
-    <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(255,218,132,.28),transparent_48%),linear-gradient(145deg,#650b16_0%,#a30f22_46%,#5b0918_100%)]"/>
-    <div className="pointer-events-none absolute -left-20 top-24 -z-10 h-72 w-72 rounded-full border border-amber-200/15 sm:h-96 sm:w-96"/>
-    <div className="pointer-events-none absolute -right-24 bottom-10 -z-10 h-80 w-80 rounded-full border border-amber-200/15 sm:h-[30rem] sm:w-[30rem]"/>
+    <div className="tet-countdown-backdrop pointer-events-none absolute inset-0 -z-10"/>
+    <div className="pointer-events-none absolute -left-20 top-24 -z-10 h-72 w-72 rounded-full border border-amber-200/20 shadow-[0_0_90px_rgba(251,191,36,.08)] sm:h-96 sm:w-96"/>
+    <div className="pointer-events-none absolute -right-24 bottom-10 -z-10 h-80 w-80 rounded-full border border-amber-200/20 shadow-[0_0_90px_rgba(251,191,36,.08)] sm:h-[30rem] sm:w-[30rem]"/>
+    <div className="tet-countdown-lantern tet-countdown-lantern-left pointer-events-none absolute left-5 top-20 hidden lg:block"/>
+    <div className="tet-countdown-lantern tet-countdown-lantern-right pointer-events-none absolute right-5 top-36 hidden lg:block"/>
+    <BlossomMark className="pointer-events-none absolute left-[7%] top-[38rem] h-16 w-16 text-amber-200/30"/>
+    <BlossomMark className="pointer-events-none absolute right-[8%] top-[64rem] h-20 w-20 text-rose-200/25"/>
     <div className="mx-auto max-w-6xl">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="inline-flex items-center gap-2 rounded-full border border-amber-200/30 bg-red-950/30 px-3 py-2 text-xs font-bold text-amber-100 backdrop-blur"><CalendarDays size={15}/>TẾT NGUYÊN ĐÁN {year}</span>
@@ -148,10 +164,10 @@ export default function TetCountdownPage() {
         <BlossomMark className="pointer-events-none absolute -left-3 top-7 h-20 w-20 text-amber-200/20 sm:h-28 sm:w-28"/>
         <BlossomMark className="pointer-events-none absolute -right-3 top-16 h-16 w-16 text-amber-200/20 sm:h-24 sm:w-24"/>
         <div className="relative">
-          <div className="mx-auto grid h-24 w-24 place-items-center rounded-full border border-amber-200/50 bg-gradient-to-br from-amber-200 to-yellow-500 text-red-900 shadow-[0_0_55px_rgba(255,205,92,.28)] sm:h-32 sm:w-32">
-            <span className="text-3xl font-black tracking-tight sm:text-4xl">MÙI</span>
-            <span className="-mt-5 text-[9px] font-extrabold tracking-[.2em] sm:-mt-7">ĐINH MÙI</span>
+          <div className="mx-auto grid h-28 w-28 place-items-center rounded-full border-2 border-amber-200/70 bg-gradient-to-br from-amber-100 via-yellow-300 to-amber-500 text-red-900 shadow-[0_0_65px_rgba(255,205,92,.42)] sm:h-36 sm:w-36">
+            <TetGoatMark className="tet-goat-jump h-[5.5rem] w-[5.5rem] sm:h-28 sm:w-28"/>
           </div>
+          <p className="mt-3 text-[10px] font-extrabold uppercase tracking-[.22em] text-amber-200">Linh vật năm Đinh Mùi</p>
           <p className="mt-6 text-xs font-extrabold uppercase tracking-[.28em] text-amber-200 sm:text-sm">Xuân {canChi} · Vạn sự như ý</p>
           <h1 className="mx-auto mt-3 max-w-3xl text-3xl font-black leading-tight tracking-tight text-white drop-shadow sm:text-5xl lg:text-6xl">{page?.title || settings.title || "Đếm ngược Tết Nguyên Đán Đinh Mùi"}</h1>
           <p className="mt-4 text-sm font-medium text-red-100/85 sm:text-base">Cùng đếm ngược khoảnh khắc đoàn viên và chào đón năm mới!</p>
