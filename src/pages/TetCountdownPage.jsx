@@ -19,7 +19,7 @@ const GREETINGS = [
   ["Chúc năm mới vạn sự hanh thông, phúc lộc và may mắn song hành.", "Công danh rộng mở, tài chính vững vàng, cuộc sống đủ đầy.", "Chúc bạn luôn giữ nụ cười, sự lạc quan và nguồn năng lượng tốt."],
   ["Chúc lộc biếc đầy sân, niềm vui đầy ngõ, hạnh phúc đầy nhà.", "Năm mới bứt phá, mục tiêu thành hiện thực, thành công rực rỡ.", "Chúc người thân yêu luôn mạnh khỏe, bình an và gặp nhiều may mắn."],
   ["Chúc một năm mới bình yên trong lòng, thuận lợi trên mọi nẻo đường.", "Tài lộc tăng tiến, công việc suôn sẻ, cuộc sống thăng hoa.", "Chúc những điều tốt đẹp nhất sẽ đến với bạn và gia đình."],
-  ["Chúc xuân Bính Ngọ? Không — xuân Đinh Mùi an vui, sung túc và viên mãn.", "Mỗi ngày đều có tin vui, mỗi hành trình đều có thành quả.", "Chúc gia đình hòa thuận, yêu thương đong đầy, phúc lộc dài lâu."],
+  ["Chúc xuân Đinh Mùi an vui, sung túc và viên mãn.", "Mỗi ngày đều có tin vui, mỗi hành trình đều có thành quả.", "Chúc gia đình hòa thuận, yêu thương đong đầy, phúc lộc dài lâu."],
   ["Chúc năm mới rạng rỡ, sức khỏe an khang, tài lộc dồi dào.", "Mọi cánh cửa tốt đẹp đều rộng mở, mọi ước mơ đều gần hơn.", "Chúc bạn thành công trong công việc và hạnh phúc trong cuộc sống."],
   ["Chúc ngày vía Thần Tài may mắn, tài lộc đủ đầy quanh năm.", "Khởi đầu như ý, cả năm phát đạt, bình an và thịnh vượng.", "Chúc năm mới có thêm nhiều trải nghiệm đẹp và kỷ niệm đáng nhớ."],
 ];
@@ -84,7 +84,6 @@ export default function TetCountdownPage() {
   const audioRef = useRef(null);
   const page = pageSettings.getPage("tet-countdown");
   const year = Number(settings.year) || 2027;
-  const zodiac = useMemo(() => getVietnameseZodiac(year), [year]);
   const canChi = useMemo(() => getCanChiYear(year), [year]);
   const lunarToday = useMemo(() => solarToVietnameseLunar(today), [today]);
   const todayLabel = useMemo(() => new Intl.DateTimeFormat("vi-VN", {
@@ -129,6 +128,7 @@ export default function TetCountdownPage() {
   const lunarTarget = solarToVietnameseLunar(targetDate);
   const lunarTodayText = `${lunarToday.day}/${lunarToday.month}/${lunarToday.year}`;
   const targetText = formatDate(targetDate);
+  const calendarDaysLeft = Math.max(0, Math.round((new Date(`${targetDate}T00:00:00Z`).getTime() - new Date(`${today}T00:00:00Z`).getTime()) / 86400000));
 
   return <div className="tet-countdown-page relative isolate min-h-[calc(100vh-150px)] overflow-hidden px-3 py-7 sm:px-6 sm:py-12 lg:px-8">
     <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(255,218,132,.28),transparent_48%),linear-gradient(145deg,#650b16_0%,#a30f22_46%,#5b0918_100%)]"/>
@@ -171,7 +171,7 @@ export default function TetCountdownPage() {
             Hôm nay: {todayLabel} (Âm lịch: {lunarTodayText})
           </p>
           <p className="mt-2 text-base font-black text-amber-200 sm:text-xl">
-            {remaining.arrived ? "Tết đã đến! Chúc mừng năm mới!" : `Hôm nay còn ${remaining.days} ngày nữa đến Tết Nguyên Đán ${year}`}
+            {remaining.arrived ? "Tết đã đến! Chúc mừng năm mới!" : `Hôm nay còn ${calendarDaysLeft} ngày nữa đến Tết Nguyên Đán ${year}`}
           </p>
           <p className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-amber-100"><Headphones size={17}/>Nhạc nền: Tết Đong Đầy</p>
         </div>
