@@ -1,6 +1,7 @@
 export const DEFAULT_SITE_PAGES = [
   { key: "routes", title: "Tuyến", slug: "tuyen", hidden: false, roles: ["user", "admin", "superadmin"] },
   { key: "blog", title: "Blog", slug: "blog", hidden: false, roles: ["user", "admin", "superadmin"] },
+  { key: "tet-countdown", title: "Đếm ngược Tết Đinh Mùi 2027", slug: "dem-nguoc-tet", hidden: false, roles: ["user", "admin", "superadmin"] },
   { key: "donate", title: "Donate", slug: "donate", hidden: false, roles: ["user", "admin", "superadmin"] },
   { key: "saved-reports", title: "Báo cáo đã lưu", slug: "bao-cao-da-luu", hidden: false, roles: ["user", "admin", "superadmin"] },
   { key: "saved-posts", title: "Bài viết đã lưu", slug: "bai-viet-da-luu", hidden: false, roles: ["user", "admin", "superadmin"] },

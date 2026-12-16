@@ -30,6 +30,7 @@ import SavedReportsPage from "./pages/SavedReportsPage";
 import SavedBlogPostsPage from "./pages/SavedBlogPostsPage";
 import PageSettingsAdminPage from "./pages/PageSettingsAdminPage";
 import TetThemeAdminPage from "./pages/TetThemeAdminPage";
+import TetCountdownAdminPage from "./pages/TetCountdownAdminPage";
 import ManagedPageResolver from "./pages/ManagedPageResolver";
 import ManagedPageGate from "./components/ManagedPageGate";
 import AuthorBlogPage from "./pages/AuthorBlogPage";
@@ -69,6 +70,7 @@ export default function App() {
         <Route path="/admin/top-donate" element={<ProtectedRoute roles={["admin", "superadmin"]}><ManagedPageGate pageKey="top-donate-admin"><TopDonateAdminPage /></ManagedPageGate></ProtectedRoute>} />
         <Route path="/admin/pages" element={<ProtectedRoute roles={["superadmin"]}><ManagedPageGate pageKey="page-admin"><PageSettingsAdminPage /></ManagedPageGate></ProtectedRoute>} />
         <Route path="/admin/tet-theme" element={<ProtectedRoute roles={["superadmin"]}><TetThemeAdminPage /></ProtectedRoute>} />
+        <Route path="/admin/tet-countdown" element={<ProtectedRoute roles={["superadmin"]}><TetCountdownAdminPage /></ProtectedRoute>} />
         <Route path="/admin/dashboard" element={<ProtectedRoute roles={["superadmin"]}><AdminDashboardPage /></ProtectedRoute>} />
         <Route path="/admin/report-templates" element={<ProtectedRoute roles={["superadmin"]}><ReportTemplateAdminPage /></ProtectedRoute>} />
         <Route path="/admin/audit-logs" element={<ProtectedRoute roles={["superadmin"]}><AuditLogAdminPage /></ProtectedRoute>} />
