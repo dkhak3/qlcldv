@@ -1,15 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Howl } from "howler";
 import { CalendarDays, Pause, Play, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { toast } from "react-toastify";
 import { usePageSettings } from "../PageSettingsContext";
 import { DEFAULT_TET_COUNTDOWN_SETTINGS, subscribeTetCountdownSettings } from "../services/tetCountdownService";
 import { getCanChiYear, getVietnameseZodiac } from "../utils/tet";
-
-function getAudioSource(value) {
-  if (!value) return "";
-  const match = value.match(/(?:\/file\/d\/|[?&]id=)([\w-]{15,})/);
-  return match ? `https://drive.google.com/uc?export=download&id=${match[1]}` : value;
-}
 
 function getRemaining(targetDate) {
   const target = new Date(`${targetDate}T00:00:00+07:00`).getTime();
@@ -39,11 +34,12 @@ export default function TetCountdownPage() {
   const [remaining, setRemaining] = useState(() => getRemaining(DEFAULT_TET_COUNTDOWN_SETTINGS.targetDate));
   const [musicOn, setMusicOn] = useState(false);
   const [musicLoading, setMusicLoading] = useState(false);
-  const audioRef = useRef(null);
+  const playerRef = useRef(null);
+  const musicErrorShownRef = useRef(false);
   const page = pageSettings.getPage("tet-countdown");
   const zodiac = useMemo(() => getVietnameseZodiac(settings.year), [settings.year]);
   const canChi = useMemo(() => getCanChiYear(settings.year), [settings.year]);
-  const audioSource = useMemo(() => getAudioSource(settings.musicUrl), [settings.musicUrl]);
+  const audioSource = settings.musicUrl.trim();
 
   useEffect(() => subscribeTetCountdownSettings(next => setSettings(next), () => toast.error("Không thể tải cấu hình đếm ngược Tết")), []);
   useEffect(() => {
@@ -53,25 +49,64 @@ export default function TetCountdownPage() {
   }, [settings.targetDate]);
   useEffect(() => {
     setMusicOn(false);
-    if (audioRef.current) audioRef.current.pause();
+    musicErrorShownRef.current = false;
+    if (playerRef.current) {
+      playerRef.current.stop();
+      playerRef.current.unload();
+      playerRef.current = null;
+    }
+    if (!audioSource) return undefined;
+
+    const player = new Howl({
+      src: [audioSource],
+      html5: true,
+      loop: true,
+      preload: false,
+      onplay: () => setMusicOn(true),
+      onpause: () => setMusicOn(false),
+      onstop: () => setMusicOn(false),
+      onend: () => setMusicOn(false),
+      onloaderror: () => {
+        if (!musicErrorShownRef.current) {
+          musicErrorShownRef.current = true;
+          toast.error("Không tải được file nhạc. Hãy kiểm tra URL R2, quyền truy cập công khai và định dạng MP3.");
+        }
+        setMusicLoading(false);
+        setMusicOn(false);
+      },
+      onplayerror: () => {
+        if (!musicErrorShownRef.current) {
+          musicErrorShownRef.current = true;
+          toast.error("Trình duyệt không thể phát file nhạc. Hãy kiểm tra URL và định dạng âm thanh trên Cloudflare R2.");
+        }
+        setMusicLoading(false);
+        setMusicOn(false);
+      },
+    });
+    playerRef.current = player;
+    return () => {
+      player.stop();
+      player.unload();
+      if (playerRef.current === player) playerRef.current = null;
+    };
   }, [audioSource]);
 
-  const toggleMusic = async () => {
-    const audio = audioRef.current;
-    if (!audio || !audioSource) return toast.info("SuperAdmin chưa cấu hình link nhạc Tết.");
-    if (musicOn) {
-      audio.pause();
+  const toggleMusic = () => {
+    const player = playerRef.current;
+    if (!player || !audioSource) return toast.info("Superadmin chưa cấu hình URL nhạc Cloudflare R2.");
+    if (player.playing()) {
+      player.pause();
       setMusicOn(false);
       return;
     }
     try {
       setMusicLoading(true);
-      await audio.play();
-      setMusicOn(true);
+      musicErrorShownRef.current = false;
+      player.once("play", () => setMusicLoading(false));
+      player.play();
     } catch {
-      toast.error('Không phát được nhạc. Hãy kiểm tra link Google Drive đã bật quyền "Bất kỳ ai có đường liên kết" và tệp là âm thanh.');
-    } finally {
       setMusicLoading(false);
+      toast.error("Không thể khởi chạy trình phát. Hãy kiểm tra URL file nhạc.");
     }
   };
 
@@ -85,7 +120,6 @@ export default function TetCountdownPage() {
         <button type="button" onClick={toggleMusic} disabled={musicLoading} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-amber-200/40 bg-red-950/35 px-4 py-2 text-xs font-bold text-amber-50 shadow-lg backdrop-blur transition hover:bg-red-950/60 disabled:opacity-60">
           {musicOn ? <Pause size={16}/> : <Play size={16}/>} {musicLoading ? "Đang tải nhạc..." : musicOn ? "Tắt nhạc Tết" : "Bật nhạc Tết"} {musicOn ? <Volume2 size={16}/> : <VolumeX size={16}/>}
         </button>
-        {audioSource && <audio ref={audioRef} src={audioSource} loop preload="none" onEnded={() => setMusicOn(false)} onPause={() => setMusicOn(false)} onPlay={() => setMusicOn(true)}/>}
       </div>
 
       <section className="relative mx-auto mt-8 max-w-5xl overflow-hidden rounded-[2rem] border border-amber-200/35 bg-gradient-to-br from-red-700/95 via-red-800/95 to-red-950/95 px-4 py-8 text-center shadow-[0_30px_90px_rgba(30,0,0,.42)] sm:mt-12 sm:rounded-[2.5rem] sm:px-10 sm:py-14 lg:px-16 lg:py-16">
