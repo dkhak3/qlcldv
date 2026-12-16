@@ -13,6 +13,12 @@ export const DEFAULT_TET_COUNTDOWN_SETTINGS = {
 
 function normalizeSettings(value = {}) {
   const year = Number.parseInt(value.year, 10);
+  const targetDate = String(value.targetDate || "");
+  const parsedDate = new Date(`${targetDate}T00:00:00Z`);
+  const validDate = /^\\d{4}-\\d{2}-\\d{2}$/.test(targetDate)
+    && !Number.isNaN(parsedDate.getTime())
+    && parsedDate.toISOString().slice(0, 10) === targetDate
+    && targetDate.startsWith(`${Number.isInteger(year) ? year : 2027}-`);
   return {
     year: Number.isInteger(year) && year >= 1900 && year <= 2200 ? year : 2027,
     title: String(value.title || DEFAULT_TET_COUNTDOWN_SETTINGS.title).trim(),
