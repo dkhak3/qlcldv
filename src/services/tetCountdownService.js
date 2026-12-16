@@ -12,17 +12,20 @@ export const DEFAULT_TET_COUNTDOWN_SETTINGS = {
 };
 
 function normalizeSettings(value = {}) {
-  const year = Number.parseInt(value.year, 10);
+  const parsedYear = Number.parseInt(value.year, 10);
+  const year = Number.isInteger(parsedYear) && parsedYear >= 1900 && parsedYear <= 2200 ? parsedYear : 2027;
   const targetDate = String(value.targetDate || "");
   const parsedDate = new Date(`${targetDate}T00:00:00Z`);
-  const validDate = /^\\d{4}-\\d{2}-\\d{2}$/.test(targetDate)
+  const validDate = targetDate.length === 10
+    && targetDate[4] === "-"
+    && targetDate[7] === "-"
     && !Number.isNaN(parsedDate.getTime())
     && parsedDate.toISOString().slice(0, 10) === targetDate
-    && targetDate.startsWith(`${Number.isInteger(year) ? year : 2027}-`);
+    && targetDate.startsWith(`${year}-`);
   return {
-    year: Number.isInteger(year) && year >= 1900 && year <= 2200 ? year : 2027,
+    year,
     title: String(value.title || DEFAULT_TET_COUNTDOWN_SETTINGS.title).trim(),
-    targetDate: /^\d{4}-\d{2}-\d{2}$/.test(value.targetDate || "") ? value.targetDate : DEFAULT_TET_COUNTDOWN_SETTINGS.targetDate,
+    targetDate: validDate ? targetDate : DEFAULT_TET_COUNTDOWN_SETTINGS.targetDate,
     musicUrl: String(value.musicUrl || "").trim(),
   };
 }
