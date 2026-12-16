@@ -15,9 +15,11 @@ import SavedReportsPage from "./SavedReportsPage";
 import SavedBlogPostsPage from "./SavedBlogPostsPage";
 import UserAdminPage from "./UserAdminPage";
 import RoutesPage from "./RoutesPage";
+import TetCountdownPage from "./TetCountdownPage";
 
 const COMPONENTS = {
   routes: RoutesPage,
+  "tet-countdown": TetCountdownPage,
   blog: BlogPage,
   donate: DonatePage,
   "saved-reports": SavedReportsPage,
