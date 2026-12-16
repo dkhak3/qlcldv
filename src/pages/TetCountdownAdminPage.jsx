@@ -20,7 +20,8 @@ export default function TetCountdownAdminPage() {
     event.preventDefault();
     if (!Number.isInteger(year) || year < 1900 || year > 2200) return toast.warning("Năm Tết phải nằm trong khoảng 1900–2200");
     if (!form.title.trim()) return toast.warning("Vui lòng nhập tiêu đề trang");
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(form.targetDate) || !form.targetDate.startsWith(`${year}-`)) return toast.warning("Ngày mùng 1 Tết phải hợp lệ và thuộc năm dương lịch đã chọn");
+    const parsedTargetDate = new Date(`${form.targetDate}T00:00:00Z`);
+    if (Number.isNaN(parsedTargetDate.getTime()) || parsedTargetDate.toISOString().slice(0, 10) !== form.targetDate || !form.targetDate.startsWith(`${year}-`)) return toast.warning("Ngày mùng 1 Tết phải hợp lệ và thuộc năm dương lịch đã chọn");
     if (form.musicUrl && !/^https:\/\//i.test(form.musicUrl)) return toast.warning("Link nhạc phải bắt đầu bằng https://");
     setSaving(true);
     try {
