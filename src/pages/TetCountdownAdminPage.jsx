@@ -12,6 +12,15 @@ export default function TetCountdownAdminPage() {
   const [saving, setSaving] = useState(false);
   useEffect(() => subscribeTetCountdownSettings(setForm, () => toast.error("Không thể tải cấu hình đếm ngược Tết")), []);
   const set = (key, value) => setForm(current => ({ ...current, [key]: value }));
+  const changeYear = value => setForm(current => {
+    const previousYear = Number.parseInt(current.year, 10);
+    const previousTitle = Number.isInteger(previousYear) ? `Đếm ngược Tết ${getCanChiYear(previousYear)} ${previousYear}` : "";
+    const nextYear = Number.parseInt(value, 10);
+    const autoTitle = Number.isInteger(nextYear) && nextYear >= 1900 && nextYear <= 2200
+      ? `Đếm ngược Tết ${getCanChiYear(nextYear)} ${nextYear}`
+      : current.title;
+    return { ...current, year: value, title: current.title === previousTitle ? autoTitle : current.title };
+  });
   const year = Number.parseInt(form.year, 10);
   const zodiac = getVietnameseZodiac(Number.isInteger(year) ? year : 2027);
   const canChi = getCanChiYear(Number.isInteger(year) ? year : 2027);
@@ -45,7 +54,7 @@ export default function TetCountdownAdminPage() {
       <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-card dark:border-slate-800 dark:bg-slate-900 sm:p-7">
         <label className="block"><span className="field-label">Tiêu đề hiển thị</span><input className="field-input" value={form.title} onChange={event => set("title", event.target.value)} maxLength={100} placeholder="Đếm ngược Tết Đinh Mùi 2027"/></label>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          <label><span className="field-label">Năm Tết</span><input className="field-input" type="number" min="1900" max="2200" value={form.year} onChange={event => set("year", event.target.value)}/></label>
+          <label><span className="field-label">Năm Tết</span><input className="field-input" type="number" min="1900" max="2200" value={form.year} onChange={event => changeYear(event.target.value)}/></label>
           <label><span className="field-label"><CalendarDays size={16}/>Ngày mùng 1 Tết (dương lịch)</span><input className="field-input" type="date" value={form.targetDate} onChange={event => set("targetDate", event.target.value)}/></label>
         </div>
         <div className="mt-5"><label className="field-label"><Music2 size={16}/>Link nhạc Tết Google Drive (công khai)</label><input className="field-input" type="url" value={form.musicUrl} onChange={event => set("musicUrl", event.target.value)} placeholder="https://drive.google.com/file/d/FILE_ID/view?usp=sharing"/><p className="mt-2 text-xs leading-5 text-slate-400">Đặt quyền chia sẻ tệp thành “Bất kỳ ai có đường liên kết – Người xem”. Nên dùng tệp MP3/MP4 âm thanh dung lượng vừa phải. Trình duyệt chỉ phát nhạc sau khi người dùng bấm nút.</p></div>
