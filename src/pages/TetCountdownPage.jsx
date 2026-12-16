@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CalendarDays, Headphones, Pause, Play, Sparkles, Volume2, VolumeX } from "lucide-react";
+import { CalendarDays, Pause, Play, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { toast } from "react-toastify";
 import { usePageSettings } from "../PageSettingsContext";
 import { DEFAULT_TET_COUNTDOWN_SETTINGS, subscribeTetCountdownSettings } from "../services/tetCountdownService";
@@ -69,7 +69,7 @@ export default function TetCountdownPage() {
       await audio.play();
       setMusicOn(true);
     } catch {
-      toast.error("Không phát được nhạc. Hãy kiểm tra link Google Drive đã bật quyền "Bất kỳ ai có đường liên kết" và tệp là âm thanh.");
+      toast.error('Không phát được nhạc. Hãy kiểm tra link Google Drive đã bật quyền "Bất kỳ ai có đường liên kết" và tệp là âm thanh.');
     } finally {
       setMusicLoading(false);
     }
